@@ -1,0 +1,26 @@
+nom,type,region,acces,conditions,notes
+Médiapart,PQN,France,https://www.mediapart.fr/articles/feed,À vérifier,RSS candidat
+Le Monde,PQN,France,https://www.lemonde.fr/rss/une.xml,À vérifier,RSS candidat
+Franceinfo,PQN,France,https://www.francetvinfo.fr/titres.rss,À vérifier,RSS testé par notre application
+Libération,PQN,France,https://www.liberation.fr/arc/outboundfeeds/rss-all/,À vérifier,RSS candidat
+Le Figaro,PQN,France,https://www.lefigaro.fr/rss/figaro_actualites.xml,À vérifier,RSS candidat
+L'Humanité,PQN,France,,À vérifier,Flux RSS à identifier
+Le Dauphiné libéré,PQR,Auvergne-Rhône-Alpes,https://www.ledauphine.com/rss,À vérifier,RSS candidat
+Le Bien Public,PQR,Bourgogne-Franche-Comté,https://www.bienpublic.com/rss,À vérifier,RSS candidat
+Ouest-France,PQR,Bretagne,,À vérifier,Flux régional à identifier
+Le Télégramme,PQR,Bretagne,,À vérifier,Flux RSS à identifier
+La Nouvelle République,PQR,Centre-Val de Loire,,À vérifier,Flux RSS à identifier
+Corse-Matin,PQR,Corse,,À vérifier,Flux RSS à identifier
+DNA,PQR,Grand Est,https://www.dna.fr/rss,À vérifier,RSS candidat
+La Voix du Nord,PQR,Hauts-de-France,,À vérifier,Flux RSS à identifier
+Le Parisien,PQR,Île-de-France,,À vérifier,Flux régional à identifier
+Paris-Normandie,PQR,Normandie,,À vérifier,Flux RSS à identifier
+Sud Ouest,PQR,Nouvelle-Aquitaine,,À vérifier,Flux RSS à identifier
+La Dépêche du Midi,PQR,Occitanie,https://www.ladepeche.fr/rss.xml,À vérifier,RSS candidat
+Presse-Océan,PQR,Pays de la Loire,,À vérifier,Flux RSS à identifier
+Nice-Matin,PQR,Provence-Alpes-Côte d'Azur,,À vérifier,Flux RSS à identifier
+France-Antilles Guadeloupe,PQR,Guadeloupe,,À vérifier,Flux RSS à identifier
+France-Antilles Martinique,PQR,Martinique,,À vérifier,Flux RSS à identifier
+France-Guyane,PQR,Guyane,,À vérifier,Flux RSS à identifier
+Le Quotidien de La Réunion,PQR,La Réunion,,À vérifier,Flux RSS à identifier
+Mayotte Hebdo,PQR,Mayotte,,À vérifier,Flux RSS à identifier

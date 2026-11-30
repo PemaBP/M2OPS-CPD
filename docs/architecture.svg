@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="1000" viewBox="0 0 1200 1000">
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 Z" fill="#475569"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, sans-serif;
+        fill: #1e293b;
+      }
+      .heading {
+        font-size: 30px;
+        font-weight: bold;
+      }
+      .title {
+        font-size: 19px;
+        font-weight: bold;
+      }
+      .detail {
+        font-size: 15px;
+      }
+      .small {
+        font-size: 13px;
+      }
+      .arrow {
+        stroke: #475569;
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .monitor {
+        stroke: #64748b;
+        stroke-width: 2;
+        stroke-dasharray: 6 5;
+        fill: none;
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#f8fafc"/>
+
+  <!-- Titre -->
+  <text x="600" y="45" text-anchor="middle" class="heading">
+    M2OPS-CPD — Architecture cible
+  </text>
+
+  <text x="600" y="73" text-anchor="middle" class="detail">
+    Pipeline de veille nationale et régionale
+  </text>
+
+  <!-- Orchestration -->
+  <rect x="50" y="95" width="1100" height="75" rx="12"
+        fill="#dbeafe" stroke="#2563eb"/>
+
+  <text x="600" y="125" text-anchor="middle" class="title">
+    Apache Airflow — Orchestration
+  </text>
+
+  <text x="600" y="150" text-anchor="middle" class="detail">
+    Planification quotidienne · Dépendances · Relances · Suivi des DAG
+  </text>
+
+  <!-- Sources -->
+  <rect x="50" y="195" width="280" height="105" rx="10"
+        fill="#f1f5f9" stroke="#64748b"/>
+
+  <text x="190" y="225" text-anchor="middle" class="title">
+    Sources de presse
+  </text>
+
+  <text x="190" y="250" text-anchor="middle" class="detail">
+    6 médias nationaux
+  </text>
+
+  <text x="190" y="275" text-anchor="middle" class="detail">
+    18 régions — sources.csv
+  </text>
+
+  <path d="M330 247 H390" class="arrow"/>
+
+  <!-- 1. Collecte -->
+  <rect x="390" y="195" width="470" height="105" rx="10"
+        fill="#dbeafe" stroke="#2563eb"/>
+
+  <text x="625" y="225" text-anchor="middle" class="title">
+    1. Collecte des flux
+  </text>
+
+  <text x="625" y="250" text-anchor="middle" class="detail">
+    Python · Requests · Feedparser · RSS/Atom
+  </text>
+
+  <text x="625" y="275" text-anchor="middle" class="small">
+    Titre, extrait autorisé, lien, date, source
+  </text>
+
+  <path d="M625 170 V195" class="arrow"/>
+  <path d="M625 300 V330" class="arrow"/>
+
+  <!-- 2. Stockage brut -->
+  <rect x="390" y="330" width="470" height="95" rx="10"
+        fill="#e0e7ff" stroke="#6366f1"/>
+
+  <text x="625" y="360" text-anchor="middle" class="title">
+    2. Stockage brut
+  </text>
+
+  <text x="625" y="385" text-anchor="middle" class="detail">
+    JSON (prototype) / Apache Parquet (cible)
+  </text>
+
+  <text x="625" y="407" text-anchor="middle" class="small">
+    Métadonnées autorisées non nettoyées
+  </text>
+
+  <path d="M625 425 V455" class="arrow"/>
+
+  <!-- 3. Nettoyage -->
+  <rect x="390" y="455" width="470" height="95" rx="10"
+        fill="#dcfce7" stroke="#16a34a"/>
+
+  <text x="625" y="485" text-anchor="middle" class="title">
+    3. Nettoyage et contrôle qualité
+  </text>
+
+  <text x="625" y="510" text-anchor="middle" class="detail">
+    Validation · Déduplication · Filtre 24 h
+  </text>
+
+  <text x="625" y="532" text-anchor="middle" class="small">
+    Stockage des données propres dans PostgreSQL
+  </text>
+
+  <path d="M625 550 V580" class="arrow"/>
+
+  <!-- 4. Regroupement -->
+  <rect x="390" y="580" width="470" height="95" rx="10"
+        fill="#f3e8ff" stroke="#9333ea"/>
+
+  <text x="625" y="610" text-anchor="middle" class="title">
+    4. Regroupement thématique
+  </text>
+
+  <text x="625" y="635" text-anchor="middle" class="detail">
+    TF-IDF · Expérimentation BERTopic
+  </text>
+
+  <text x="625" y="657" text-anchor="middle" class="small">
+    Identification des thèmes nationaux et régionaux
+  </text>
+
+  <path d="M625 675 V705" class="arrow"/>
+
+  <!-- 5. Livraison -->
+  <rect x="390" y="705" width="470" height="95" rx="10"
+        fill="#ffedd5" stroke="#ea580c"/>
+
+  <text x="625" y="735" text-anchor="middle" class="title">
+    5. Livraison de l'édition
+  </text>
+
+  <text x="625" y="760" text-anchor="middle" class="detail">
+    Publication quotidienne à 7 h — Europe/Paris
+  </text>
+
+  <text x="625" y="782" text-anchor="middle" class="small">
+    Thèmes, extraits autorisés et liens vers les médias
+  </text>
+
+  <!-- 6. Supervision -->
+  <rect x="920" y="195" width="230" height="605" rx="12"
+        fill="#e2e8f0" stroke="#64748b"/>
+
+  <text x="1035" y="405" text-anchor="middle" class="title">
+    6. Supervision
+  </text>
+
+  <text x="1035" y="445" text-anchor="middle" class="detail">
+    Logs structurés
+  </text>
+
+  <text x="1035" y="475" text-anchor="middle" class="detail">
+    Prometheus
+  </text>
+
+  <text x="1035" y="505" text-anchor="middle" class="detail">
+    Grafana
+  </text>
+
+  <text x="1035" y="535" text-anchor="middle" class="detail">
+    Métriques et alertes
+  </text>
+
+  <text x="1035" y="565" text-anchor="middle" class="small">
+    Disponibilité et fraîcheur
+  </text>
+
+  <path d="M860 247 H920" class="monitor"/>
+  <path d="M860 377 H920" class="monitor"/>
+  <path d="M860 502 H920" class="monitor"/>
+  <path d="M860 627 H920" class="monitor"/>
+  <path d="M860 752 H920" class="monitor"/>
+
+  <!-- Infrastructure -->
+  <rect x="50" y="830" width="1100" height="65" rx="10"
+        fill="#f1f5f9" stroke="#64748b"/>
+
+  <text x="600" y="855" text-anchor="middle" class="title">
+    Infrastructure as Code
+  </text>
+
+  <text x="600" y="880" text-anchor="middle" class="detail">
+    Docker · Docker Compose · Local puis hébergement fourni · OpenTofu/Terraform à évaluer
+  </text>
+
+  <!-- CI/CD -->
+  <rect x="50" y="910" width="1100" height="65" rx="10"
+        fill="#e2e8f0" stroke="#475569"/>
+
+  <text x="600" y="935" text-anchor="middle" class="title">
+    GitHub Actions — Intégration continue
+  </text>
+
+  <text x="600" y="960" text-anchor="middle" class="detail">
+    Ruff → Pytest → Build Docker → Publication GHCR (main)
+  </text>
+
+</svg>
