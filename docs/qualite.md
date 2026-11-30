@@ -106,3 +106,20 @@ Les rapports seront archivés dans le dossier `rapports/`.
 | 30/11/2026 | Proposition de la règle R11_sondage | Identification d'un sondage dans Le Figaro |
 
 Les règles seront implémentées et testées au TD4. Leurs seuils seront ajustés à partir des rapports de qualité observés pendant trois matins consécutifs.
+
+## 8. Paramètres du dédoublonnage
+
+Le dédoublonnage repose sur deux règles déterministes :
+
+- R08_doublon_exact : égalité des titres après normalisation des caractères, de la casse, de la ponctuation et des espaces.
+- R09_doublon_proche : coefficient de Jaccard supérieur ou égal à 0,85.
+
+Le dédoublonnage approximatif nécessite au moins cinq mots distincts dans chaque titre.
+
+La règle de dédoublonnage exact est prioritaire sur la règle approximative.
+
+L'identifiant de l'article de référence et le score de similarité permettent de justifier la décision de rejet.
+
+Les paramètres initiaux sont provisoires et seront évalués à partir des rapports de qualité réels.
+
+La méthode ne repose sur aucun modèle d'intelligence artificielle. Elle présente toutefois des limites : deux titres similaires peuvent correspondre à des informations différentes, et deux titres différents peuvent traiter du même événement.
