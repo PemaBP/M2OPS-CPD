@@ -17,3 +17,14 @@ data/*.json
 
 # Fichiers système macOS
 .DS_Store
+
+# Données brutes TD3
+articles_bruts/*
+!articles_bruts/.gitkeep
+
+# Rapports générés TD4
+rapports/*
+!rapports/.gitkeep
+
+# Journaux Airflow
+logs/
