@@ -11,3 +11,9 @@ data/*.json
 
 # Secrets
 .env
+
+# Configuration locale VS Code
+.vscode/
+
+# Fichiers système macOS
+.DS_Store
