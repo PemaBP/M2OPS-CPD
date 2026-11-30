@@ -171,3 +171,13 @@ Consulter le fichier `CONTRIBUTING.md` pour les conventions de développement.
 - `docs/architecture.svg` : architecture cible.
 - `docs/ci-cd.md` : stratégie CI/CD.
 - `sources.csv` : catalogue des sources de presse.
+
+## Architecture du projet
+
+Le schéma suivant présente l'architecture cible du pipeline
+de collecte et d'analyse de la presse.
+
+![Architecture M2OPS-CPD](docs/architecture.svg)
+
+La note de cadrage est disponible dans
+[docs/cadrage.md](docs/cadrage.md).
