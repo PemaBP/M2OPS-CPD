@@ -325,3 +325,11 @@ des éditions et leur exploitation.
   des statistiques du passage concerné.
 - Les notifications Discord ne disposent
   pas encore de mécanisme de nouvelle tentative.
+
+  Depuis le 1er décembre 2026, le dédoublonnage
+approximatif vérifie également la compatibilité
+des nombres et des marqueurs de négation présents
+dans les titres.
+
+Cette protection vise à limiter les faux positifs
+sans modifier le seuil de similarité.

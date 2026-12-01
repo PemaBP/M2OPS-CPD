@@ -145,3 +145,139 @@ def test_real_duplicate_from_td3():
 
     assert result is not None
     assert result.rule == "R08_doublon_exact"
+    
+
+def test_different_numbers_are_not_duplicates():
+    article = {
+        "id": "article-a",
+        "titre": (
+            "Le gouvernement annonce une hausse "
+            "des pensions de 5 %"
+        ),
+    }
+
+    candidates = [
+        {
+            "id": "article-b",
+            "titre": (
+                "Le gouvernement annonce une hausse "
+                "des pensions de 10 %"
+            ),
+        },
+    ]
+
+    assert find_duplicate(article, candidates) is None
+
+
+def test_different_negations_are_not_duplicates():
+    article = {
+        "id": "article-a",
+        "titre": (
+            "Le gouvernement confirme la fermeture "
+            "de cette usine en décembre"
+        ),
+    }
+
+    candidates = [
+        {
+            "id": "article-b",
+            "titre": (
+                "Le gouvernement ne confirme pas la fermeture "
+                "de cette usine en décembre"
+            ),
+        },
+    ]
+
+    assert find_duplicate(article, candidates) is None
+
+
+def test_same_numbers_allow_duplicates():
+    article = {
+        "id": "article-a",
+        "titre": (
+            "Le gouvernement annonce une hausse "
+            "des pensions de 5 %"
+        ),
+    }
+
+    candidates = [
+        {
+            "id": "article-b",
+            "titre": (
+                "Le gouvernement annonce une hausse "
+                "des pensions de 5 % demain"
+            ),
+        },
+    ]
+
+    result = find_duplicate(article, candidates)
+
+    assert result is not None
+    assert result.rule == "R09_doublon_proche"
+
+
+def test_same_negations_allow_duplicates():
+    article = {
+        "id": "article-a",
+        "titre": (
+            "Le gouvernement ne confirme pas la fermeture "
+            "de cette usine en décembre"
+        ),
+    }
+
+    candidates = [
+        {
+            "id": "article-b",
+            "titre": (
+                "Le gouvernement ne confirme pas la fermeture "
+                "de cette usine en décembre prochain"
+            ),
+        },
+    ]
+
+    result = find_duplicate(article, candidates)
+
+    assert result is not None
+    assert result.rule == "R09_doublon_proche"
+
+
+def test_different_decimal_numbers_are_not_duplicates():
+    article = {
+        "id": "article-a",
+        "titre": (
+            "Le gouvernement annonce une hausse "
+            "des pensions de 2,5 %"
+        ),
+    }
+
+    candidates = [
+        {
+            "id": "article-b",
+            "titre": (
+                "Le gouvernement annonce une hausse "
+                "des pensions de 3,5 %"
+            ),
+        },
+    ]
+
+    assert find_duplicate(article, candidates) is None
+
+
+def test_exact_duplicate_remains_valid():
+    article = {
+        "id": "article-a",
+        "titre": "Le gouvernement annonce une hausse de 5 %",
+    }
+
+    candidates = [
+        {
+            "id": "article-b",
+            "titre": "Le gouvernement annonce une hausse de 5 %",
+        },
+    ]
+
+    result = find_duplicate(article, candidates)
+
+    assert result is not None
+    assert result.rule == "R08_doublon_exact"
+
