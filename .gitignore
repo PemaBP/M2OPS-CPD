@@ -28,3 +28,7 @@ rapports/*
 
 # Journaux Airflow
 logs/
+# Artefacts MLOps
+artefacts/*
+!artefacts/.gitkeep
+.cache/
