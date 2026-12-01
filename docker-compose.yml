@@ -22,8 +22,11 @@ services:
       RSS_URL: ${RSS_URL:-https://www.francetvinfo.fr/titres.rss}
       DATABASE_URL: postgresql://gazette:${POSTGRES_PASSWORD:-dev_only_password}@db:5432/gazette
       RAW_DATA_DIR: /app/articles_bruts
+      REPORT_DIR: /app/rapports
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
       RSS_USER_AGENT: "M2OPS-CPD/0.1 (Projet universitaire de collecte RSS)"
     volumes:
+      - ./rapports:/app/rapports
       - ./data:/app/data
       - ./articles_bruts:/app/articles_bruts
       - ./sources.csv:/app/sources.csv:ro

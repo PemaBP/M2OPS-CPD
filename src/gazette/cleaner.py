@@ -10,6 +10,7 @@ from psycopg.types.json import Jsonb
 from gazette.database import get_connection
 from gazette.deduplication import find_duplicate
 from gazette.normalization import normalize_article
+from gazette.reporting import write_reports
 from gazette.rules import evaluate_article
 
 
@@ -83,6 +84,7 @@ def clean_all(raw_dir=None):
 
     by_rule = Counter()
     by_source = defaultdict(Counter)
+    top_rejets = []
 
     with get_connection() as conn:
         conn.execute(
@@ -151,6 +153,17 @@ def clean_all(raw_dir=None):
                 stats["rejetes"] += 1
                 by_rule[rejection.rule] += 1
                 by_source[source]["rejetes"] += 1
+
+                if len(top_rejets) < 5:
+                    top_rejets.append({
+                        "id": article["id"],
+                        "source": article["source"],
+                        "titre": article["titre"],
+                        "lien": article["lien"],
+                        "regle": rejection.rule,
+                        "motif": rejection.reason,
+                    })
+
                 processed.add(article["id"])
                 continue
 
@@ -171,6 +184,18 @@ def clean_all(raw_dir=None):
                 stats["rejetes"] += 1
                 by_rule[duplicate.rule] += 1
                 by_source[source]["rejetes"] += 1
+
+                if len(top_rejets) < 5:
+                    top_rejets.append({
+                        "id": article["id"],
+                        "source": article["source"],
+                        "titre": article["titre"],
+                        "lien": article["lien"],
+                        "regle": duplicate.rule,
+                        "motif": f"Similarité : {duplicate.similarity:.4f}",
+                        "article_reference_id": duplicate.reference_id,
+                    })
+
                 processed.add(article["id"])
                 continue
 
@@ -198,6 +223,9 @@ def clean_all(raw_dir=None):
         for source, counts in sorted(by_source.items())
     }
 
+    stats["top_rejets"] = top_rejets
+
+    write_reports(stats)
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 
     return stats
