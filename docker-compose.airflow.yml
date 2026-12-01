@@ -13,6 +13,10 @@ x-airflow-common: &airflow-common
     AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-local-development-only}
     DATABASE_URL: postgresql://gazette:${POSTGRES_PASSWORD:-dev_only_password}@db:5432/gazette
     RAW_DATA_DIR: /opt/airflow/articles_bruts
+    CLUSTERING_CONFIG: /opt/airflow/config/clustering.yaml
+    ARTIFACT_DIR: /opt/airflow/artefacts
+    MODEL_CACHE_DIR: /opt/airflow/model_cache
+    OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
     RSS_USER_AGENT: "M2OPS-CPD/0.1 (Projet universitaire de collecte RSS)"
 
   volumes:
@@ -21,6 +25,9 @@ x-airflow-common: &airflow-common
     - ./rapports:/opt/airflow/rapports
     - ./articles_bruts:/opt/airflow/articles_bruts
     - ./sources.csv:/opt/airflow/sources.csv:ro
+    - ./config:/opt/airflow/config:ro
+    - ./artefacts:/opt/airflow/artefacts
+    - ./.cache/huggingface:/opt/airflow/model_cache
 
   depends_on:
     db:
