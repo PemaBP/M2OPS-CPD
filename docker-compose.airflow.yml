@@ -7,6 +7,8 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://gazette:${POSTGRES_PASSWORD:-dev_only_password}@db:5432/airflow
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    REPORT_DIR: /opt/airflow/rapports
+    DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
     AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-local-development-only}
     DATABASE_URL: postgresql://gazette:${POSTGRES_PASSWORD:-dev_only_password}@db:5432/gazette
@@ -16,6 +18,7 @@ x-airflow-common: &airflow-common
   volumes:
     - ./dags:/opt/airflow/dags:ro
     - ./logs:/opt/airflow/logs
+    - ./rapports:/opt/airflow/rapports
     - ./articles_bruts:/opt/airflow/articles_bruts
     - ./sources.csv:/opt/airflow/sources.csv:ro
 

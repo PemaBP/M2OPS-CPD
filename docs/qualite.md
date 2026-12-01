@@ -106,3 +106,150 @@ Les rapports seront archivés dans le dossier `rapports/`.
 | 30/11/2026 | Proposition de la règle R11_sondage | Identification d'un sondage dans Le Figaro |
 
 Les règles seront implémentées et testées au TD4. Leurs seuils seront ajustés à partir des rapports de qualité observés pendant trois matins consécutifs.
+
+## 8. Paramètres du dédoublonnage
+
+Le dédoublonnage repose sur deux règles déterministes :
+
+- R08_doublon_exact : égalité des titres après normalisation des caractères, de la casse, de la ponctuation et des espaces.
+- R09_doublon_proche : coefficient de Jaccard supérieur ou égal à 0,85.
+
+Le dédoublonnage approximatif nécessite au moins cinq mots distincts dans chaque titre.
+
+La règle de dédoublonnage exact est prioritaire sur la règle approximative.
+
+L'identifiant de l'article de référence et le score de similarité permettent de justifier la décision de rejet.
+
+Les paramètres initiaux sont provisoires et seront évalués à partir des rapports de qualité réels.
+
+La méthode ne repose sur aucun modèle d'intelligence artificielle. Elle présente toutefois des limites : deux titres similaires peuvent correspondre à des informations différentes, et deux titres différents peuvent traiter du même événement.
+
+
+## Amélioration de la règle R09 — 1er décembre 2026
+
+### Analyse des données réelles
+
+L'analyse des données PostgreSQL a été réalisée
+sur un corpus de 881 articles traités.
+
+Bilan :
+
+- 808 articles conservés ;
+- 73 articles rejetés ;
+- 66 doublons exacts (R08) ;
+- 5 doublons approximatifs (R09) ;
+- 1 sondage (R11) ;
+- 1 contenu ludique (R04).
+
+Le dédoublonnage représente 97,26 % des rejets.
+
+### Analyse du Bien Public
+
+Le Bien Public totalise 51 articles rejetés :
+
+- 50 doublons exacts avec Le Dauphiné libéré ;
+- 1 doublon exact avec les DNA.
+
+Dix exemples ont été examinés manuellement.
+Les titres rejetés et conservés étaient identiques.
+
+Ces résultats suggèrent une mutualisation
+des contenus entre journaux régionaux.
+
+La règle R08 est donc conservée sans modification.
+
+### Limites de la règle R09 initiale
+
+La similarité de Jaccard repose sur les ensembles
+de mots présents dans les titres.
+
+Deux titres peuvent obtenir un score élevé
+tout en présentant des informations différentes,
+notamment lorsque des nombres ou des négations
+sont modifiés.
+
+Cette faiblesse peut entraîner des faux positifs.
+
+### Modification apportée
+
+La règle R09 intègre désormais deux conditions
+supplémentaires :
+
+- les ensembles de nombres doivent être identiques ;
+- les ensembles de marqueurs de négation doivent
+  être identiques.
+
+Les nombres décimaux sont également examinés.
+
+Le seuil de Jaccard reste fixé à 0,85.
+
+Le minimum de cinq mots distincts est conservé.
+
+La règle R08 reste prioritaire.
+
+### Comparaison avant et après
+
+| Critère | Avant | Après |
+|---|---|---|
+| Seuil de Jaccard | 0,85 | 0,85 |
+| Minimum de mots | 5 | 5 |
+| Contrôle des nombres | Non | Oui |
+| Contrôle des négations | Non | Oui |
+| Doublons historiques compatibles | 5 | 5 |
+| Doublons à réexaminer | 0 | 0 |
+| Tests de dédoublonnage | 14 | 20 |
+| Tests globaux réussis | 72 | 78 |
+
+### Résultats sur les données historiques
+
+| Sujet | Similarité | Nouvelle décision |
+|---|---|---|
+| Condamnations en Irak | 0,8571 | Maintenu |
+| Condamnation de Rima Hassan | 0,8947 | Maintenu |
+| Négociations en Israël | 0,9130 | Maintenu |
+| Guerre en Ukraine | 0,8889 | Maintenu |
+| Changements du 1er décembre | 0,9412 | Maintenu |
+
+Les cinq rapprochements historiques restent
+compatibles avec les nouvelles conditions.
+
+Aucun rejet historique n'a été modifié.
+
+### Validation technique
+
+Six nouveaux tests unitaires ont été ajoutés :
+
+- nombres différents ;
+- négations différentes ;
+- nombres identiques ;
+- négations identiques ;
+- nombres décimaux différents ;
+- maintien des doublons exacts.
+
+Résultat :
+
+- Ruff : aucune erreur ;
+- Pytest : 78 tests réussis ;
+- durée : 0,82 seconde.
+
+### Limites et perspectives
+
+Cette amélioration est préventive.
+
+Aucun faux positif certain n'a été identifié
+parmi les cinq doublons approximatifs examinés.
+
+Les nouveaux contrôles reposent sur des heuristiques.
+
+Les nombres écrits en toutes lettres ne sont
+pas détectés par l'extraction numérique actuelle.
+
+Les ensembles de mots ne permettent pas
+d'analyser complètement le sens des phrases.
+
+La comparaison porte uniquement sur les paires
+historiques identifiées, et non sur une
+réévaluation exhaustive du corpus.
+
+L'efficacité de cette modification devra être
+suivie dans les prochains rapports de qualité.
